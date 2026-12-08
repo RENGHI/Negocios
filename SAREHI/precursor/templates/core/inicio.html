@@ -1,0 +1,628 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAREHI: servicios tecnológicos y soluciones digitales para empresas.">
+
+    <title>SAREHI | Tecnología y soluciones digitales</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+
+<body>
+
+<!-- =====================================
+     ENCABEZADO
+===================================== -->
+
+<header class="encabezado">
+
+    <a href="#inicio" class="logo-sarehi">SAREHI</a>
+
+    <!-- NAVEGACIÓN DE ESCRITORIO -->
+    <nav class="menu-escritorio">
+
+        <a href="#inicio">INICIO</a>
+
+        <div class="item-escritorio">
+            <a href="#servicios">SERVICIOS <span>⌄</span></a>
+            <div class="submenu-escritorio">
+                <a href="#desarrollo">Desarrollo web</a>
+                <a href="#automatizacion">Automatización</a>
+                <a href="#consultoria">Consultoría digital</a>
+            </div>
+        </div>
+
+        <div class="item-escritorio">
+            <a href="#soluciones">SOLUCIONES <span>⌄</span></a>
+            <div class="submenu-escritorio">
+                <a href="#software">Software empresarial</a>
+                <a href="#gestion">Sistemas de gestión</a>
+                <a href="#plataformas">Plataformas digitales</a>
+            </div>
+        </div>
+
+        <a href="#proyectos">PROYECTOS</a>
+        <a href="#nosotros">NOSOTROS</a>
+        <a href="#contacto">CONTACTO</a>
+
+    </nav>
+
+    <div class="acciones-menu">
+
+        <button class="icono-header" aria-label="Idioma">
+            <svg viewBox="0 0 32 32">
+                <path d="M4 4h24v20H17l-7 5v-5H4z"/>
+                <path d="M9 11h14M16 8v3"/>
+            </svg>
+        </button>
+
+        <button class="icono-header" aria-label="Buscar"
+                id="botonBuscar">
+            <svg viewBox="0 0 32 32">
+                <circle cx="13" cy="13" r="10"/>
+                <path d="m21 21 8 8"/>
+            </svg>
+        </button>
+
+        <button class="boton-hamburguesa"
+                id="botonMenu"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="menuPanel">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- BUSCADOR -->
+
+<div class="buscador" id="buscador">
+    <form action="#" method="get">
+        <input type="search" name="q" placeholder="¿Qué estás buscando?">
+        <button type="submit">BUSCAR</button>
+    </form>
+</div>
+
+
+<!-- FONDO DEL MENÚ MÓVIL -->
+
+<div class="fondo-menu" id="fondoMenu" hidden></div>
+
+
+<!-- MENÚ MÓVIL -->
+
+<nav class="menu-panel" id="menuPanel" hidden>
+
+    <a href="#inicio" class="opcion-menu">
+        <span class="icono-opcion">⌂</span>
+        <span>INICIO</span>
+    </a>
+
+    <div class="grupo-menu">
+        <button class="opcion-menu boton-submenu" aria-expanded="false">
+            <span class="icono-opcion">▤</span>
+            <span>SERVICIOS</span>
+            <span class="flecha-menu">⌄</span>
+        </button>
+        <div class="submenu">
+            <a href="#desarrollo">Desarrollo web</a>
+            <a href="#automatizacion">Automatización empresarial</a>
+            <a href="#consultoria">Consultoría digital</a>
+        </div>
+    </div>
+
+    <div class="grupo-menu">
+        <button class="opcion-menu boton-submenu" aria-expanded="false">
+            <span class="icono-opcion">▣</span>
+            <span>SOLUCIONES DIGITALES</span>
+            <span class="flecha-menu">⌄</span>
+        </button>
+        <div class="submenu">
+            <a href="#software">Software empresarial</a>
+            <a href="#gestion">Sistemas de gestión</a>
+            <a href="#plataformas">Plataformas digitales</a>
+        </div>
+    </div>
+
+    <a href="#proyectos" class="opcion-menu">
+        <span class="icono-opcion">▧</span>
+        <span>PROYECTOS</span>
+    </a>
+
+    <div class="grupo-menu">
+        <button class="opcion-menu boton-submenu" aria-expanded="false">
+            <span class="icono-opcion">♧</span>
+            <span>NOSOTROS</span>
+            <span class="flecha-menu">⌄</span>
+        </button>
+        <div class="submenu">
+            <a href="#empresa">Quiénes somos</a>
+            <a href="#mision">Misión y visión</a>
+        </div>
+    </div>
+
+    <a href="#contacto" class="opcion-menu">
+        <span class="icono-opcion">◎</span>
+        <span>CONTACTO</span>
+    </a>
+
+    <a href="#login" class="opcion-menu">
+        <span class="icono-opcion">♙</span>
+        <span>INICIAR SESIÓN</span>
+    </a>
+
+</nav>
+
+
+<main>
+
+    <!-- =====================================
+         1. CONTENIDO DESTACADO
+    ====================================== -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-contenido">
+
+            <span class="etiqueta">TECNOLOGÍA E INNOVACIÓN</span>
+
+            <h1>La tecnología que impulsa el crecimiento de tu empresa</h1>
+
+            <p>
+                Desarrollamos servicios y soluciones digitales
+                que ayudan a las empresas a trabajar mejor,
+                crecer y evolucionar.
+            </p>
+
+            <a href="#servicios" class="boton-principal">
+                DESCUBRE LO QUE HACEMOS
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         2. SERVICIOS DESTACADOS
+    ====================================== -->
+
+    <section class="seccion" id="servicios">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">LO QUE HACEMOS</span>
+            <h2>Servicios para transformar tu empresa</h2>
+            <p>
+                Acompañamos a las empresas en su evolución digital.
+            </p>
+        </div>
+
+        <div class="rejilla-servicios">
+
+            <article class="tarjeta-servicio" id="desarrollo">
+                <div class="imagen-tarjeta visual-web"></div>
+                <div class="contenido-tarjeta">
+                    <h3>Desarrollo web</h3>
+                    <p>
+                        Sitios web profesionales y plataformas
+                        digitales diseñadas para tu negocio.
+                    </p>
+                    <a href="#contacto">Más información →</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-servicio" id="automatizacion">
+                <div class="imagen-tarjeta visual-automatizacion"></div>
+                <div class="contenido-tarjeta">
+                    <h3>Automatización empresarial</h3>
+                    <p>
+                        Optimiza tareas y procesos para mejorar
+                        la productividad de tu organización.
+                    </p>
+                    <a href="#contacto">Más información →</a>
+                </div>
+            </article>
+
+            <article class="tarjeta-servicio" id="consultoria">
+                <div class="imagen-tarjeta visual-consultoria"></div>
+                <div class="contenido-tarjeta">
+                    <h3>Consultoría digital</h3>
+                    <p>
+                        Identificamos oportunidades tecnológicas
+                        para mejorar tu negocio.
+                    </p>
+                    <a href="#contacto">Más información →</a>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="centrar">
+            <a href="#soluciones" class="boton-secundario">
+                VER TODOS LOS SERVICIOS
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         3. SOLUCIONES DIGITALES
+    ====================================== -->
+
+    <section class="seccion seccion-azul" id="soluciones">
+
+        <div class="bloque-destacado">
+
+            <div class="bloque-texto">
+                <span class="etiqueta">SOLUCIONES DIGITALES</span>
+
+                <h2>Herramientas digitales para nuevos desafíos</h2>
+
+                <p>
+                    Desarrollamos soluciones tecnológicas que
+                    permiten gestionar información, optimizar
+                    operaciones y mejorar la experiencia de tus clientes.
+                </p>
+
+                <a href="#contacto" class="boton-principal">
+                    CONVERSEMOS SOBRE TU PROYECTO
+                </a>
+            </div>
+
+            <div class="visual-soluciones">
+                <div class="ventana-software">
+                    <div class="ventana-superior">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="panel-demo">
+                        <div class="panel-lateral"></div>
+                        <div class="panel-contenido">
+                            <div class="grafico-demo"></div>
+                            <div class="lineas-demo"></div>
+                            <div class="lineas-demo"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rejilla-soluciones">
+
+            <article id="software">
+                <span class="icono-grande">▣</span>
+                <h3>Software empresarial</h3>
+                <p>Aplicaciones diseñadas para necesidades específicas.</p>
+            </article>
+
+            <article id="gestion">
+                <span class="icono-grande">▤</span>
+                <h3>Sistemas de gestión</h3>
+                <p>Control y organización de procesos empresariales.</p>
+            </article>
+
+            <article id="plataformas">
+                <span class="icono-grande">◎</span>
+                <h3>Plataformas digitales</h3>
+                <p>Entornos digitales para conectar empresas y clientes.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         4. PROYECTOS Y NOVEDADES
+    ====================================== -->
+
+    <section class="seccion" id="proyectos">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">INNOVACIÓN</span>
+            <h2>Proyectos y novedades</h2>
+            <p>
+                Conoce nuestras iniciativas y el desarrollo
+                de nuevas soluciones tecnológicas.
+            </p>
+        </div>
+
+        <div class="proyecto-destacado">
+
+            <div class="visual-proyecto">
+                <span>TECNOLOGÍA · SAREHI</span>
+            </div>
+
+            <div class="texto-proyecto">
+                <span class="etiqueta">EN DESARROLLO</span>
+                <h3>Construyendo soluciones para empresas</h3>
+                <p>
+                    Trabajamos en el desarrollo de herramientas
+                    digitales para mejorar la captación de clientes,
+                    la gestión comercial y los procesos empresariales.
+                </p>
+                <a href="#contacto">Conoce nuestra propuesta →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         5. EXPLORAR TEMAS
+    ====================================== -->
+
+    <section class="seccion seccion-temas">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">EXPLORA SAREHI</span>
+            <h2>Conoce nuestras áreas de trabajo</h2>
+        </div>
+
+        <div class="rejilla-temas">
+
+            <a href="#servicios">Desarrollo tecnológico</a>
+            <a href="#soluciones">Transformación digital</a>
+            <a href="#automatizacion">Automatización</a>
+            <a href="#gestion">Gestión empresarial</a>
+            <a href="#proyectos">Innovación</a>
+            <a href="#contacto">Consultoría</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         6. CONTENIDO AUDIOVISUAL
+    ====================================== -->
+
+    <section class="seccion" id="multimedia">
+
+        <div class="encabezado-seccion">
+            <span class="etiqueta">SAREHI MULTIMEDIA</span>
+            <h2>Ideas, tecnología y conocimiento</h2>
+            <p>
+                Un espacio para compartir información
+                y conocimientos sobre el mundo digital.
+            </p>
+        </div>
+
+        <div class="multimedia-destacada">
+
+            <div class="visual-video">
+                <span class="boton-play">▶</span>
+            </div>
+
+            <div class="texto-proyecto">
+                <h3>El futuro de la transformación digital</h3>
+                <p>
+                    Descubre cómo la tecnología puede
+                    transformar la manera de trabajar.
+                </p>
+                <a href="#contacto">Próximamente →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         7. SOBRE SAREHI
+    ====================================== -->
+
+    <section class="seccion seccion-azul" id="nosotros">
+
+        <div class="bloque-destacado">
+
+            <div class="bloque-texto" id="empresa">
+
+                <span class="etiqueta">CONÓCENOS</span>
+
+                <h2>Somos SAREHI</h2>
+
+                <p>
+                    Somos una empresa orientada al desarrollo
+                    de servicios tecnológicos y soluciones
+                    digitales para organizaciones.
+                </p>
+
+                <p>
+                    Nuestro propósito es ayudar a las empresas
+                    a aprovechar la tecnología para crecer
+                    y mejorar sus operaciones.
+                </p>
+
+                <a href="#contacto" class="boton-principal">
+                    CONOCE MÁS
+                </a>
+
+            </div>
+
+            <div class="visual-nosotros">
+                <span>SAREHI</span>
+                <small>TECNOLOGÍA · INNOVACIÓN · SOLUCIONES</small>
+            </div>
+
+        </div>
+
+        <div class="rejilla-soluciones">
+
+            <article id="mision">
+                <h3>Nuestra misión</h3>
+                <p>Crear soluciones digitales que generen valor.</p>
+            </article>
+
+            <article id="vision">
+                <h3>Nuestra visión</h3>
+                <p>Ser un referente en innovación y tecnología empresarial.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         8. CONTACTO
+    ====================================== -->
+
+    <section class="seccion seccion-contacto" id="contacto">
+
+        <span class="etiqueta">HABLEMOS</span>
+
+        <h2>¿Tienes un proyecto en mente?</h2>
+
+        <p>
+            Conversemos sobre cómo la tecnología
+            puede ayudar a tu empresa.
+        </p>
+
+        <a href="mailto:contacto@sarehi.com" class="boton-principal">
+            CONTÁCTANOS
+        </a>
+
+    </section>
+
+
+    <!-- =====================================
+         9. INICIAR SESIÓN
+    ====================================== -->
+
+    <section id="login" class="seccion seccion-login">
+        <h2>Acceso a clientes</h2>
+        <p>Próximamente podrás acceder a tu espacio de trabajo.</p>
+    </section>
+
+</main>
+
+
+<!-- =====================================
+     PIE DE PÁGINA
+===================================== -->
+
+<footer class="pie-pagina">
+
+    <div class="pie-contenido">
+
+        <div>
+            <h2>SAREHI</h2>
+            <p>Tecnología y soluciones digitales.</p>
+        </div>
+
+        <div>
+            <h3>Explorar</h3>
+            <a href="#servicios">Servicios</a>
+            <a href="#soluciones">Soluciones</a>
+            <a href="#proyectos">Proyectos</a>
+        </div>
+
+        <div>
+            <h3>Empresa</h3>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+    </div>
+
+    <div class="pie-final">
+        © 2026 SAREHI. Todos los derechos reservados.
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     FUNCIONALIDAD DEL MENÚ
+===================================== -->
+
+<script>
+
+const botonMenu = document.getElementById("botonMenu");
+const menuPanel = document.getElementById("menuPanel");
+const fondoMenu = document.getElementById("fondoMenu");
+
+function abrirMenu() {
+    menuPanel.hidden = false;
+    fondoMenu.hidden = false;
+    botonMenu.setAttribute("aria-expanded", "true");
+    botonMenu.setAttribute("aria-label", "Cerrar menú");
+    document.body.style.overflow = "hidden";
+}
+
+function cerrarMenu() {
+    menuPanel.hidden = true;
+    fondoMenu.hidden = true;
+    botonMenu.setAttribute("aria-expanded", "false");
+    botonMenu.setAttribute("aria-label", "Abrir menú");
+    document.body.style.overflow = "";
+
+    document.querySelectorAll(".grupo-menu").forEach(grupo => {
+        grupo.classList.remove("abierto");
+        grupo.querySelector(".boton-submenu")
+            .setAttribute("aria-expanded", "false");
+    });
+}
+
+botonMenu.addEventListener("click", () => {
+    menuPanel.hidden ? abrirMenu() : cerrarMenu();
+});
+
+fondoMenu.addEventListener("click", cerrarMenu);
+
+document.querySelectorAll(".boton-submenu").forEach(boton => {
+    boton.addEventListener("click", () => {
+        const grupo = boton.closest(".grupo-menu");
+        const abierto = grupo.classList.toggle("abierto");
+        boton.setAttribute("aria-expanded", abierto);
+    });
+});
+
+document.querySelectorAll(".menu-panel a").forEach(enlace => {
+    enlace.addEventListener("click", cerrarMenu);
+});
+
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape" && !menuPanel.hidden) {
+        cerrarMenu();
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && !menuPanel.hidden) {
+        cerrarMenu();
+    }
+});
+
+
+// BUSCADOR
+
+const botonBuscar = document.getElementById("botonBuscar");
+const buscador = document.getElementById("buscador");
+
+botonBuscar.addEventListener("click", () => {
+    buscador.classList.toggle("buscador-abierto");
+
+    if (buscador.classList.contains("buscador-abierto")) {
+        buscador.querySelector("input").focus();
+    }
+});
+
+</script>
+
+</body>
+</html>

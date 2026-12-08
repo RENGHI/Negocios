@@ -1,0 +1,1066 @@
+
+/* =====================================
+   1. CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    background: #fff;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =====================================
+   2. ENCABEZADO
+===================================== */
+
+.encabezado {
+    width: 100%;
+    height: 68px;
+    padding: 0 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #252525;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-sarehi {
+    height: 68px;
+    padding: 0 18px;
+
+    display: flex;
+    align-items: center;
+
+    background: #315b86;
+    color: white;
+
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   3. MENÚ DE ESCRITORIO
+===================================== */
+
+.menu-escritorio {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    margin: 0 18px;
+}
+
+.menu-escritorio > a,
+.item-escritorio > a {
+    height: 42px;
+    padding: 0 13px;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    position: relative;
+    transition: color .3s;
+}
+
+/* Separadores diagonales */
+
+.menu-escritorio > a:not(:last-child)::after,
+.item-escritorio::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 8px;
+
+    width: 1px;
+    height: 26px;
+
+    background: #777;
+    transform: skew(-18deg);
+}
+
+.menu-escritorio a:hover {
+    color: #9dbddd;
+}
+
+.item-escritorio {
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.item-escritorio > a span {
+    margin-left: 6px;
+    font-size: 17px;
+}
+
+.submenu-escritorio {
+    display: none;
+
+    position: absolute;
+    top: 68px;
+    left: 0;
+
+    min-width: 230px;
+
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.submenu-escritorio a {
+    display: block;
+    padding: 14px 18px;
+
+    color: #526e96;
+    font-size: 14px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.submenu-escritorio a:hover {
+    background: #f3f5f8;
+}
+
+.item-escritorio:hover .submenu-escritorio,
+.item-escritorio:focus-within .submenu-escritorio {
+    display: block;
+}
+
+
+/* =====================================
+   4. ICONOS Y HAMBURGUESA
+===================================== */
+
+.acciones-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.icono-header {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.icono-header svg {
+    width: 32px;
+    height: 32px;
+
+    fill: none;
+    stroke: white;
+    stroke-width: 1.5;
+}
+
+.boton-hamburguesa {
+    width: 42px;
+    height: 42px;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.boton-hamburguesa span {
+    width: 35px;
+    height: 2px;
+    background: white;
+}
+
+
+/* =====================================
+   5. BUSCADOR
+===================================== */
+
+.buscador {
+    display: none;
+    padding: 20px;
+    background: #f3f5f7;
+    border-bottom: 1px solid #ddd;
+}
+
+.buscador-abierto {
+    display: block;
+}
+
+.buscador form {
+    display: flex;
+    max-width: 850px;
+    margin: auto;
+}
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.buscador button {
+    padding: 0 25px;
+    border: none;
+    background: #315b86;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   6. MENÚ MÓVIL
+===================================== */
+
+.fondo-menu {
+    position: fixed;
+    inset: 68px 0 0;
+    background: rgba(0,0,0,.3);
+    z-index: 998;
+}
+
+.fondo-menu[hidden],
+.menu-panel[hidden] {
+    display: none !important;
+}
+
+.menu-panel {
+    position: fixed;
+    top: 68px;
+    right: 0;
+
+    width: 90%;
+    max-width: 900px;
+
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
+
+    overflow-y: auto;
+    background: white;
+
+    z-index: 999;
+    box-shadow: -3px 5px 15px rgba(0,0,0,.1);
+}
+
+.opcion-menu {
+    width: 100%;
+    min-height: 96px;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 18px 30px;
+
+    border: none;
+    border-bottom: 2px dotted #bbb;
+
+    background: white;
+    color: #526e96;
+
+    font-size: 23px;
+    font-weight: 400;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.opcion-menu:hover {
+    background: #f6f6f6;
+}
+
+.icono-opcion {
+    width: 45px;
+    flex-shrink: 0;
+    color: #777;
+    font-size: 36px;
+    text-align: center;
+}
+
+.flecha-menu {
+    width: 65px;
+    height: 65px;
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ddd;
+    background: #fafafa;
+
+    font-size: 35px;
+    color: #777;
+
+    transition: transform .3s;
+}
+
+.boton-submenu[aria-expanded="true"] .flecha-menu {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: none;
+    padding: 10px 30px 10px 105px;
+    background: #f5f5f5;
+}
+
+.grupo-menu.abierto .submenu {
+    display: block;
+}
+
+.submenu a {
+    display: block;
+    padding: 15px 0;
+
+    color: #526e96;
+    font-size: 17px;
+
+    border-bottom: 1px dotted #ccc;
+}
+
+
+/* =====================================
+   7. CONTENIDO DESTACADO
+===================================== */
+
+.hero {
+    min-height: 510px;
+    padding: 75px 8%;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(90deg, rgba(17,35,55,.93), rgba(35,70,105,.55)),
+        linear-gradient(135deg, #294969, #7896ae);
+
+    color: white;
+}
+
+.hero-contenido {
+    max-width: 720px;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-bottom: 17px;
+
+    color: #7898b8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero .etiqueta {
+    color: #d5e7f7;
+}
+
+.hero h1 {
+    max-width: 700px;
+    margin-bottom: 22px;
+
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.hero p {
+    max-width: 590px;
+    margin-bottom: 30px;
+
+    font-size: 18px;
+    line-height: 1.8;
+    color: #edf2f7;
+}
+
+.boton-principal {
+    display: inline-block;
+    padding: 15px 25px;
+
+    background: #315b86;
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .5px;
+
+    transition: background .3s;
+}
+
+.boton-principal:hover {
+    background: #244565;
+}
+
+.hero .boton-principal {
+    background: white;
+    color: #315b86;
+}
+
+
+/* =====================================
+   8. SECCIONES GENERALES
+===================================== */
+
+.seccion {
+    padding: 75px 7%;
+}
+
+.encabezado-seccion {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.encabezado-seccion h2,
+.bloque-texto h2,
+.seccion-contacto h2 {
+    color: #294968;
+    font-size: clamp(27px, 3vw, 36px);
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.encabezado-seccion p {
+    color: #777;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   9. TARJETAS DE SERVICIOS
+===================================== */
+
+.rejilla-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.tarjeta-servicio {
+    background: white;
+    border: 1px solid #e7e7e7;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.imagen-tarjeta {
+    height: 190px;
+}
+
+.visual-web {
+    background: linear-gradient(135deg, #42698d, #a3bdce);
+}
+
+.visual-automatizacion {
+    background: linear-gradient(135deg, #294968, #7897b3);
+}
+
+.visual-consultoria {
+    background: linear-gradient(135deg, #697e8f, #bdcbd4);
+}
+
+.contenido-tarjeta {
+    padding: 25px;
+}
+
+.contenido-tarjeta h3 {
+    margin-bottom: 12px;
+    color: #294968;
+    font-size: 20px;
+}
+
+.contenido-tarjeta p {
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+.contenido-tarjeta a,
+.texto-proyecto a {
+    color: #315b86;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.centrar {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.boton-secundario {
+    display: inline-block;
+    padding: 14px 25px;
+    border: 1px solid #315b86;
+    color: #315b86;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   10. SOLUCIONES DIGITALES
+===================================== */
+
+.seccion-azul {
+    background: #f1f4f7;
+}
+
+.bloque-destacado {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.bloque-texto p {
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.visual-soluciones {
+    min-height: 320px;
+    padding: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #244565, #7898b6);
+}
+
+.ventana-software {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.ventana-superior {
+    height: 35px;
+    padding: 12px;
+    display: flex;
+    gap: 6px;
+    background: #e7ebef;
+}
+
+.ventana-superior span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7898b6;
+}
+
+.panel-demo {
+    display: flex;
+    height: 190px;
+}
+
+.panel-lateral {
+    width: 25%;
+    background: #294968;
+}
+
+.panel-contenido {
+    flex: 1;
+    padding: 20px;
+}
+
+.grafico-demo {
+    height: 75px;
+    background: linear-gradient(135deg, #b6ccdc, #e5edf3);
+    margin-bottom: 15px;
+}
+
+.lineas-demo {
+    height: 7px;
+    margin: 9px 0;
+    background: #dfe6ec;
+}
+
+.rejilla-soluciones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 65px;
+}
+
+.rejilla-soluciones article {
+    padding: 25px;
+    background: white;
+    border: 1px solid #e5e9ed;
+}
+
+.icono-grande {
+    color: #315b86;
+    font-size: 35px;
+}
+
+.rejilla-soluciones h3 {
+    margin: 12px 0;
+    color: #294968;
+}
+
+.rejilla-soluciones p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   11. PROYECTOS
+===================================== */
+
+.proyecto-destacado,
+.multimedia-destacada {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    background: #f3f5f7;
+}
+
+.visual-proyecto {
+    min-height: 330px;
+    padding: 30px;
+
+    display: flex;
+    align-items: end;
+
+    background: linear-gradient(135deg, #233f5c, #91a9bd);
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.texto-proyecto {
+    padding: 40px;
+}
+
+.texto-proyecto h3 {
+    margin-bottom: 15px;
+    color: #294968;
+    font-size: 26px;
+}
+
+.texto-proyecto p {
+    margin-bottom: 22px;
+    color: #777;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   12. TEMAS
+===================================== */
+
+.seccion-temas {
+    background: #f1f4f7;
+}
+
+.rejilla-temas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.rejilla-temas a {
+    padding: 25px 20px;
+    background: white;
+    border: 1px solid #e1e6eb;
+    color: #315b86;
+    font-size: 16px;
+    transition: background .3s;
+}
+
+.rejilla-temas a:hover {
+    background: #e2eaf1;
+}
+
+
+/* =====================================
+   13. MULTIMEDIA
+===================================== */
+
+.visual-video {
+    min-height: 300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #1d344b, #547a9c);
+}
+
+.boton-play {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: white;
+    color: #315b86;
+    font-size: 25px;
+    padding-left: 5px;
+}
+
+
+/* =====================================
+   14. NOSOTROS
+===================================== */
+
+.visual-nosotros {
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #294968, #8ba7bd);
+    color: white;
+}
+
+.visual-nosotros span {
+    font-size: 48px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.visual-nosotros small {
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   15. CONTACTO
+===================================== */
+
+.seccion-contacto {
+    text-align: center;
+    background: #294968;
+    color: white;
+}
+
+.seccion-contacto h2 {
+    color: white;
+}
+
+.seccion-contacto p {
+    margin-bottom: 28px;
+    color: #e1e9ef;
+}
+
+.seccion-contacto .etiqueta {
+    color: #b9d1e4;
+}
+
+
+/* =====================================
+   16. ACCESO
+===================================== */
+
+.seccion-login {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f4f6f8;
+}
+
+.seccion-login h2 {
+    color: #294968;
+}
+
+
+/* =====================================
+   17. PIE DE PÁGINA
+===================================== */
+
+.pie-pagina {
+    padding: 50px 7% 20px;
+    background: #252525;
+    color: white;
+}
+
+.pie-contenido {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.pie-contenido h2 {
+    margin-bottom: 12px;
+    color: #9dbddd;
+    font-size: 27px;
+}
+
+.pie-contenido h3 {
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.pie-contenido p,
+.pie-contenido a {
+    display: block;
+    margin-bottom: 9px;
+    color: #ccc;
+    font-size: 13px;
+}
+
+.pie-contenido a:hover {
+    color: white;
+}
+
+.pie-final {
+    padding-top: 20px;
+    border-top: 1px solid #555;
+    color: #aaa;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =====================================
+   18. COMPUTADORAS
+===================================== */
+
+@media (min-width: 901px) {
+
+    .menu-escritorio {
+        display: flex;
+    }
+
+    .boton-hamburguesa {
+        display: none;
+    }
+
+    .menu-panel,
+    .fondo-menu {
+        display: none !important;
+    }
+
+}
+
+
+/* =====================================
+   19. TABLETS
+===================================== */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+
+    .encabezado {
+        padding: 0 12px;
+    }
+
+    .menu-escritorio {
+        margin: 0 8px;
+    }
+
+    .menu-escritorio > a,
+    .item-escritorio > a {
+        padding: 0 8px;
+        font-size: 10px;
+    }
+
+    .acciones-menu {
+        gap: 10px;
+    }
+
+}
+
+
+/* =====================================
+   20. CELULARES Y TABLETS PEQUEÑAS
+===================================== */
+
+@media (max-width: 900px) {
+
+    .menu-escritorio {
+        display: none;
+    }
+
+    .boton-hamburguesa {
+        display: flex;
+    }
+
+    .encabezado {
+        padding: 0 15px;
+    }
+
+    .acciones-menu {
+        gap: 15px;
+    }
+
+    .rejilla-servicios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bloque-destacado,
+    .proyecto-destacado,
+    .multimedia-destacada {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================
+   21. CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        height: 68px;
+        padding: 0 12px;
+    }
+
+    .logo-sarehi {
+        font-size: 21px;
+        padding: 0 13px;
+    }
+
+    .acciones-menu {
+        gap: 10px;
+    }
+
+    .icono-header {
+        width: 30px;
+        height: 30px;
+    }
+
+    .icono-header svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .menu-panel {
+        width: 94%;
+    }
+
+    .opcion-menu {
+        min-height: 76px;
+        padding: 13px 16px;
+        gap: 15px;
+        font-size: 17px;
+    }
+
+    .icono-opcion {
+        width: 38px;
+        font-size: 29px;
+    }
+
+    .flecha-menu {
+        width: 47px;
+        height: 47px;
+        font-size: 28px;
+    }
+
+    .submenu {
+        padding-left: 70px;
+    }
+
+    .submenu a {
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 440px;
+        padding: 55px 25px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .seccion {
+        padding: 55px 20px;
+    }
+
+    .rejilla-servicios,
+    .rejilla-soluciones,
+    .rejilla-temas {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-soluciones {
+        padding: 20px;
+        min-height: 250px;
+    }
+
+    .visual-proyecto,
+    .visual-video {
+        min-height: 230px;
+    }
+
+    .texto-proyecto {
+        padding: 25px;
+    }
+
+    .pie-contenido {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
